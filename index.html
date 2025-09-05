@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derivative Practice</title>
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+        <script>
+            window.MathJax = {
+                tex: {
+                    inlineMath: [['$', '$'], ['\\(', '\\)']]
+                },
+                svg: { fontCache: 'global' }
+            };
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; background: #f9f9f9; }
+        .question { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #0001; padding: 1.5em; margin-bottom: 2em; }
+        .question-number { font-weight: bold; color: #2a4d7a; }
+        .latex { font-size: 1.2em; margin: 0.5em 0; }
+    </style>
+</head>
+<body>
+    <h1>Derivative Practice Questions</h1>
+    <div id="questions"></div>
+        <script>
+            // List of 10 derivative questions
+            const questions = [
+                { prompt: "Find the derivative of $f(x) = 3x^4 - 5x^2 + 7$.", solution: "$f'(x) = 12x^3 - 10x$" },
+                { prompt: "Find the derivative of $f(x) = \\frac{2x^3 + 1}{x^2 - 4}$.", solution: "$f'(x) = \\frac{(6x^2)(x^2-4) - (2x^3+1)(2x)}{(x^2-4)^2}$" },
+                { prompt: "Find the derivative of $f(x) = \\sin(x) \\cdot e^{2x}$.", solution: "$f'(x) = \\cos(x) e^{2x} + 2e^{2x} \\sin(x)$" },
+                { prompt: "Find the derivative of $f(x) = \\ln(x^2 + 1)$.", solution: "$f'(x) = \\frac{2x}{x^2 + 1}$" },
+                { prompt: "Find the derivative of $f(x) = x^2 \\cos(x)$ at $x = \\pi$.", solution: "$f'(x) = 2x \\cos(x) - x^2 \\sin(x)$, so $f'(\\pi) = 2\\pi(-1) - \\pi^2(0) = -2\\pi$" },
+                { prompt: "Find the derivative of $f(x) = \\tan^{-1}(x^2)$.", solution: "$f'(x) = \\frac{2x}{1 + x^4}$" },
+                { prompt: "Find the derivative of $f(x) = \\frac{e^x}{x^2 + 1}$ at $x = 0$.", solution: "$f'(x) = \\frac{e^x(x^2+1) - e^x(2x)}{(x^2+1)^2} = \\frac{e^x(x^2+1-2x)}{(x^2+1)^2}$, so $f'(0) = \\frac{1}{1} = 1$" },
+                { prompt: "Find the derivative of $f(x) = \\sqrt{x^4 + 2}$.", solution: "$f'(x) = \\frac{4x^3}{2\\sqrt{x^4+2}} = \\frac{2x^3}{\\sqrt{x^4+2}}$" },
+                { prompt: "Find the derivative of $f(x) = \\frac{\\sin(x)}{x}$ at $x = 1$.", solution: "$f'(x) = \\frac{x\\cos(x) - \\sin(x)}{x^2}$, so $f'(1) = \\cos(1) - \\sin(1)$" },
+                { prompt: "Find the derivative of $f(x) = x^3 \\ln(x)$.", solution: "$f'(x) = 3x^2 \\ln(x) + x^2$" },
+            ];
+
+            window.addEventListener('DOMContentLoaded', () => {
+                const questionsDiv = document.getElementById('questions');
+                questions.forEach((q, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'question';
+                    div.innerHTML = `
+                        <div class="question-number">Question ${i + 1}</div>
+                        <div class="latex">${q.prompt}</div>
+                        <div class="latex" style="color: #155724; margin-top: 0.7em;"><strong>Solution:</strong> ${q.solution}</div>
+                    `;
+                    questionsDiv.appendChild(div);
+                });
+                if (window.MathJax) {
+                    MathJax.typesetPromise();
+                }
+            });
+        </script>
+</body>
+</html>
